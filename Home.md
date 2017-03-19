@@ -34,16 +34,16 @@ What you have to do is modify slightly the code in the .cshtml and add an attrib
 
 
 
-<a href='@Url.ActionEnc("mySecret", "TestEncrypt", new { a = 1, b = "asd" })'>Test</a>
+<p>&lt;a href='@Url.ActionEnc(&quot;mySecret&quot;, &quot;TestEncrypt&quot;, new { a = 1, b = &quot;asd&quot; })'&gt;Test&lt;/a&gt;</p>
 
 
 
 and the action will be
 
-[code lang="csharp"]
+
 [MVCDecryptFilter(secret = &quot;mySecret&quot;)] 
 public ActionResult TestEncrypt(int a, string b)
-[/code]
+
 
 
 
@@ -75,9 +75,9 @@ You can – see this function
 
 
 
-[code lang="csharp"]
+
 public static string ActionEnc(this UrlHelper helper, IEncryptDecrypt encDec, string actionName, object routeValues)
-[/code]
+
 
 
 
