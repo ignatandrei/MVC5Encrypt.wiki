@@ -2,9 +2,9 @@ This is an old idea that I was having. The problem was that , for many people, s
 
 
 
-[code lang="csharp"]
+
 public ActionResult TestEncrypt(int a, string b)
-[/code]
+
 
 
 
@@ -12,7 +12,7 @@ The this action can be activated by putting in the Razor cshtml file this
 
 
 
-<a href='@Url.Action("TestEncrypt", new { a = 1, b = "asd" })'>Test</a>
+<p>&lt;a href='@Url.Action(&quot;TestEncrypt&quot;, new { a = 1, b = &quot;asd&quot; })'&gt;Test&lt;/a&gt;</p>
 
 
 
