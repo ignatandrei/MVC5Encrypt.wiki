@@ -3,7 +3,7 @@ This is an old idea that I was having. The problem was that , for many people, s
 
 
 
-public ActionResult TestEncrypt(int a, string b)
+public ActionResult TestEncrypt(int id, int a, string b)
 
 
 
@@ -12,17 +12,17 @@ The this action can be activated by putting in the Razor cshtml file this
 
 
 
-<p>&lt;a href='@Url.Action(&quot;TestEncrypt&quot;, new { a = 1, b = &quot;asd&quot; })'&gt;Test&lt;/a&gt;</p>
+<p>&lt;a href='@Url.Action(&quot;TestEncrypt&quot;, new {id=7, a = 1, b = &quot;asd&quot; })'&gt;Test&lt;/a&gt;</p>
 
 
 
 that will generate this URL :
 
-http://mvc5encrypt.apphb.com/Home/TestEncrypt?a=1&b=asd .
+http://mvc5encrypt.apphb.com/Home/TestEncrypt/7?a=1&b=asd .
 
 The parameters are passed in clear text ( a is 1 and b is asd). What if I want to encrypt those into the URL ,
 
-http://mvc5encrypt.apphb.com/Home/TestEncrypt?a=EAAAAHT3XGpsOow%2f2Wto%2fho1C3Bmy1kTFnBosorsrt9X3Eqj&b=EAAAADbjm%2bS8NDAKqznGI%2bzF02oOAY9wf24SFyFxPxbCu0ea
+http://mvc5encrypt.apphb.com/Home/TestEncrypt/7?a=EAAAAHT3XGpsOow%2f2Wto%2fho1C3Bmy1kTFnBosorsrt9X3Eqj&b=EAAAADbjm%2bS8NDAKqznGI%2bzF02oOAY9wf24SFyFxPxbCu0ea
 
 
 
@@ -34,7 +34,7 @@ What you have to do is modify slightly the code in the .cshtml and add an attrib
 
 
 
-<p>&lt;a href='@Url.ActionEnc(&quot;mySecret&quot;, &quot;TestEncrypt&quot;, new { a = 1, b = &quot;asd&quot; })'&gt;Test&lt;/a&gt;</p>
+<p>&lt;a href='@Url.ActionEnc(&quot;mySecret&quot;, &quot;TestEncrypt&quot;, new {id=7, a = 1, b = &quot;asd&quot; })'&gt;Test&lt;/a&gt;</p>
 
 
 
@@ -42,14 +42,14 @@ and the action will be
 
 
 [MVCDecryptFilter(secret = &quot;mySecret&quot;)] 
-public ActionResult TestEncrypt(int a, string b)
+public ActionResult TestEncrypt(int id, int a, string b)
 
 
 
 
 You can see into action at
 
-http://mvc5encrypt.apphb.com/Home/TestEncrypt?a=EAAAAHT3XGpsOow%2f2Wto%2fho1C3Bmy1kTFnBosorsrt9X3Eqj&b=EAAAADbjm%2bS8NDAKqznGI%2bzF02oOAY9wf24SFyFxPxbCu0ea
+http://mvc5encrypt.apphb.com/Home/TestEncrypt/7?a=EAAAAHT3XGpsOow%2f2Wto%2fho1C3Bmy1kTFnBosorsrt9X3Eqj&b=EAAAADbjm%2bS8NDAKqznGI%2bzF02oOAY9wf24SFyFxPxbCu0ea
 
 
 
@@ -65,7 +65,7 @@ See code on http://stackoverflow.com/questions/202011/encrypt-and-decrypt-a-stri
 
 Yes if you do not already encode in base64 ( default class encrypter knows if the parameter value is in base64 ) . See
 
-http://mvc5encrypt.apphb.com/Home/TestEncrypt?a=1&b=asd 
+http://mvc5encrypt.apphb.com/Home/TestEncrypt/7?a=1&b=asd 
 
 
 
